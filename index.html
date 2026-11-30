@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#210e19">
+  <meta name="description" content="A little world made with love by Damon for Rose. Six months, one beautiful story.">
+  <title>Damon & Rose — Six Months of Us</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body class="password-locked">
+  <section class="entry-gate" id="entryGate" aria-labelledby="entryTitle">
+    <div class="entry-gate-card">
+      <div class="entry-gate-ornament" aria-hidden="true">✧ ♡ ✧</div>
+      <p class="eyebrow">A LITTLE WORLD, JUST FOR ROSE</p>
+      <h1 id="entryTitle">Before our story <em>begins...</em></h1>
+      <p class="entry-gate-copy">There's a little secret at the door. Enter the password to step inside. ♡</p>
+      <form id="entryPasswordForm" class="entry-password-form">
+        <label class="sr-only" for="entryPassword">Opening password</label>
+        <input id="entryPassword" type="password" placeholder="Enter the secret password" autocomplete="off" autocapitalize="characters" required autofocus>
+        <button class="primary-button" type="submit">Unlock our little world <span>♡</span></button>
+      </form>
+      <p class="entry-feedback" id="entryFeedback" role="status" aria-live="polite"></p>
+      <p class="entry-gate-signature">WITH LOVE, DAMON</p>
+    </div>
+  </section>
+  <canvas id="atmosphere" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <button class="music-control" id="musicToggle" type="button" aria-label="Play background music" aria-pressed="false">
+    <span class="music-icon">♫</span><span class="music-label">Music off</span>
+  </button>
+  <!-- Add your own licensed audio file at music/our-song.mp3 -->
+  <audio id="backgroundMusic" loop preload="none">
+    <source src="our-song.mp3" type="audio/mpeg">
+  </audio>
+
+  <main>
+    <section class="hero screen" id="home">
+      <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+      <div class="hero-content">
+        <p class="eyebrow reveal">A little world, made just for you</p>
+        <h1 class="hero-quote reveal">Some stories are written in books.<br><em>Ours is written in every heartbeat.</em></h1>
+        <div class="hero-divider reveal"><span></span><b>✧</b><span></span></div>
+        <p class="names reveal">DAMON <span>♡</span> ROSE</p>
+        <p class="hero-subtitle reveal">Six months of us. A lifetime of memories waiting to happen.</p>
+        <button class="primary-button reveal" id="enterButton" type="button">Enter our little world <span>♡</span></button>
+        <p class="scroll-hint reveal">A story unfolds below <span>↓</span></p>
+      </div>
+      <div class="hero-bottom-note">EST. 01 JUNE 2026 <i>·</i> FOREVER IN PROGRESS</div>
+    </section>
+
+    <section class="intro section-shell" id="counter">
+      <div class="section-kicker reveal">01 / OUR TIME</div>
+      <p class="script-line reveal">Every second with you is my favourite second.</p>
+      <h2 class="section-title reveal">Look how far <em>we've come.</em></h2>
+      <div class="counter-grid reveal" aria-label="Time since 1 June 2026">
+        <div class="counter-unit"><strong data-time="months">0</strong><span>Months</span></div>
+        <div class="counter-unit"><strong data-time="days">0</strong><span>Days</span></div>
+        <div class="counter-unit"><strong data-time="hours">00</strong><span>Hours</span></div>
+        <div class="counter-unit"><strong data-time="minutes">00</strong><span>Minutes</span></div>
+        <div class="counter-unit"><strong data-time="seconds">00</strong><span>Seconds</span></div>
+      </div>
+      <p class="soft-copy reveal">Time passes, seasons change, but one thing remains:<br><strong>I keep choosing you.</strong></p>
+      <div class="fine-line"></div>
+    </section>
+
+    <section class="garden-section section-shell" id="garden">
+      <div class="section-kicker reveal">02 / A GARDEN FOR ROSE</div>
+      <p class="script-line reveal">A thousand petals, and still none as lovely as you.</p>
+      <h2 class="section-title reveal">The <em>rose garden.</em></h2>
+      <p class="section-intro reveal">Choose a bloom. I tucked a little thought inside each one.</p>
+      <div class="garden-stage reveal">
+        <div class="garden-glow"></div>
+        <button class="rose-bloom rose-one" data-message="You're my favourite kind of beautiful." aria-label="Open the first rose"><span class="rose-head">✿</span><i></i></button>
+        <button class="rose-bloom rose-two" data-message="You make ordinary days feel magical." aria-label="Open the second rose"><span class="rose-head">✿</span><i></i></button>
+        <button class="rose-bloom rose-three" data-message="If I could choose again, I'd still choose you." aria-label="Open the third rose"><span class="rose-head">✿</span><i></i></button>
+        <button class="rose-bloom rose-four" data-message="You make my world softer, brighter and more beautiful." aria-label="Open the fourth rose"><span class="rose-head">✿</span><i></i></button>
+        <div class="garden-message" id="gardenMessage" aria-live="polite">A little message is waiting in every flower.</div>
+      </div>
+      <p class="garden-footnote">Tap the flowers to hear what my heart keeps saying.</p>
+    </section>
+
+    <section class="chapters-section section-shell" id="chapters">
+      <div class="section-kicker reveal">03 / THE FIRST SIX CHAPTERS</div>
+      <p class="script-line reveal">Six little months. A million little reasons.</p>
+      <h2 class="section-title reveal">Our story, <em>page by page.</em></h2>
+      <div class="chapter-grid">
+        <article class="chapter-card reveal"><div class="chapter-top"><span>CHAPTER 01</span><b>01</b></div><div class="chapter-rose">✿</div><h3>June <em>— The Beginning of Us</em></h3><p>One date became the start of something I never want to stop discovering. The first page, and already my favourite story.</p><button class="chapter-open" type="button" aria-expanded="false">Turn this page <span>↗</span></button><div class="chapter-extra">I didn't know all the little things ahead of us yet. I only knew I wanted to find out—with you.</div></article>
+        <article class="chapter-card reveal"><div class="chapter-top"><span>CHAPTER 02</span><b>02</b></div><div class="chapter-rose">✿</div><h3>July <em>— Growing Closer</em></h3><p>More conversations, more comfort, more reasons to look forward to the next hello.</p><button class="chapter-open" type="button" aria-expanded="false">Turn this page <span>↗</span></button><div class="chapter-extra">Somewhere between the laughs and the little check-ins, you started feeling like home.</div></article>
+        <article class="chapter-card reveal"><div class="chapter-top"><span>CHAPTER 03</span><b>03</b></div><div class="chapter-rose">✿</div><h3>August <em>— My Favourite Person</em></h3><p>You became the person I wanted to tell things to, from the important news to the wonderfully ordinary.</p><button class="chapter-open" type="button" aria-expanded="false">Turn this page <span>↗</span></button><div class="chapter-extra">I love that I get to know you in all your moods, all your colours, all your realness.</div></article>
+        <article class="chapter-card reveal"><div class="chapter-top"><span>CHAPTER 04</span><b>04</b></div><div class="chapter-rose">✿</div><h3>September <em>— A Thousand Little Memories</em></h3><p>The small moments began collecting into something precious: a life made brighter by your presence.</p><button class="chapter-open" type="button" aria-expanded="false">Turn this page <span>↗</span></button><div class="chapter-extra">I hope we never get too busy to notice the tiny moments that make us us.</div></article>
+        <article class="chapter-card reveal"><div class="chapter-top"><span>CHAPTER 05</span><b>05</b></div><div class="chapter-rose">✿</div><h3>October <em>— My Safe Place</em></h3><p>With you, I am reminded that love can be gentle, patient, funny and wonderfully real.</p><button class="chapter-open" type="button" aria-expanded="false">Turn this page <span>↗</span></button><div class="chapter-extra">I want to be that kind of place for you too: somewhere you can always exhale.</div></article>
+        <article class="chapter-card reveal"><div class="chapter-top"><span>CHAPTER 06</span><b>06</b></div><div class="chapter-rose">✿</div><h3>November <em>— Six Months, One Beautiful Story</em></h3><p>Six months in, and I still feel lucky that our paths found each other.</p><button class="chapter-open" type="button" aria-expanded="false">Turn this page <span>↗</span></button><div class="chapter-extra">This isn't a perfect story. It's ours—and I want to keep writing it with you.</div></article>
+      </div>
+    </section>
+
+    <section class="letter-section section-shell" id="letter">
+      <div class="section-kicker reveal">04 / SOMETHING FROM MY HEART</div>
+      <div class="letter-wrap reveal">
+        <div class="letter-decoration">✧ &nbsp; ✿ &nbsp; ✧</div>
+        <div class="wax-seal" aria-hidden="true">D<span>♡</span>R</div>
+        <p class="letter-overline">A LETTER, JUST FOR YOU</p>
+        <h2>To My Rose,<br><em>From Your Damon.</em></h2>
+        <div class="letter-preview" id="letterPreview">
+          <p>My Rose,</p>
+          <p>Six months. It feels both like a beautiful beginning and like you've been part of my days for much longer. I wanted to make you something that could hold even a little of what these months have meant to me.</p>
+          <p>You bring a kind of happiness into my life that lives in the small things. It's in the thought of telling you something funny, in looking forward to hearing about your day, in the comfort of knowing you're there. You make ordinary moments feel worth keeping.</p>
+          <p>I am grateful for you—not for some imagined perfect version of you, but for the real you. I love getting to know the things that make you laugh, the things you care about, your little habits, your hopes, and all the parts of you that make you Rose.</p>
+          <p>I know that life won't always be easy or beautifully arranged. There will be difficult days as well as wonderful ones. I want you to know that I want to stand beside you through both: to listen, to learn, to make you laugh when I can, and to keep choosing us with care.</p>
+          <p>You deserve to feel loved, appreciated and chosen—not just on anniversaries, but in the everyday ways that matter. I hope I keep showing you that. Thank you for these six months, for every little moment, and for the memories still waiting for us.</p>
+          <p class="letter-signoff">Six months down, forever to go. I love you, Rose. Always yours, Damon. ❤️</p>
+        </div>
+        <button class="outline-button" id="letterButton" type="button">Open my heart <span>♡</span></button>
+        <div class="letter-bottom">SEALED WITH ALL MY LOVE</div>
+      </div>
+    </section>
+
+    <section class="gallery-section section-shell" id="memories">
+      <div class="section-kicker reveal">05 / OUR LITTLE ARCHIVE</div>
+      <p class="script-line reveal">The moments I wish I could keep in my pocket.</p>
+      <h2 class="section-title reveal">Little moments. <em>Endless feelings.</em></h2>
+      <p class="section-intro reveal">Four little scenes of Bubu and Dudu, celebrating a love that keeps growing.</p>
+      <div class="gallery-grid">
+        <button class="photo-card reveal" data-full="images/memory-1.jpg" data-caption="Together… Always ♡"><span class="photo-placeholder">BUBU &amp; DUDU</span><span class="photo-caption">Together… Always ♡</span></button>
+        <button class="photo-card reveal" data-full="images/memory-2.jpg" data-caption="I Love You ♡"><span class="photo-placeholder">BUBU &amp; DUDU</span><span class="photo-caption">A little piece of us ♡</span></button>
+        <button class="photo-card reveal" data-full="images/memory-3.jpg" data-caption="You make my life brighter ♡"><span class="photo-placeholder">BUBU &amp; DUDU</span><span class="photo-caption">You make my life brighter ♡</span></button>
+        <button class="photo-card reveal" data-full="images/memory-4.jpg" data-caption="Six months… and forever to go ♡"><span class="photo-placeholder">BUBU &amp; DUDU</span><span class="photo-caption">Six months… and forever to go ♡</span></button>
+      </div>
+      <p class="gallery-tip">A tiny illustrated scrapbook of our favourite little bears. ♡</p>
+    </section>
+
+    <section class="christmas-lock section-shell" id="christmas">
+      <div class="section-kicker reveal">06 / A SECRET FOR THE SEASON</div>
+      <div class="lock-card reveal">
+        <div class="lock-snow" aria-hidden="true">✧　❄　✧　❄　✧</div>
+        <div class="gift-illustration" aria-hidden="true"><div class="gift-lid"></div><div class="gift-box"><span></span></div><div class="gift-bow">♡</div></div>
+        <p class="script-line">One more little surprise...</p>
+        <h2>Rose, there's <em>something waiting</em> for you.</h2>
+        <p class="lock-copy">Some gifts aren't wrapped in paper. Some are hidden in moments, memories and love.</p>
+        <form id="unlockForm" class="password-form">
+          <label class="sr-only" for="secretPassword">Secret password</label>
+          <input id="secretPassword" type="password" placeholder="A little secret..." autocomplete="off" required>
+          <button class="primary-button" type="submit">Unlock the surprise <span>✧</span></button>
+        </form>
+        <p id="unlockFeedback" class="unlock-feedback" role="status" aria-live="polite"></p>
+        <p class="lock-hint">A secret only you know is waiting here.</p>
+      </div>
+    </section>
+
+    <section class="christmas-world" id="christmasWorld" hidden>
+      <div class="christmas-header">
+        <p class="eyebrow">THE SECRET WORLD IS YOURS</p>
+        <h2>Christmas is magical,<br><em>but having you makes every season beautiful.</em></h2>
+        <p>A little wonderland, opened just for Rose.</p>
+      </div>
+      <div class="christmas-scene">
+        <div class="tree-star">✦</div>
+        <div class="christmas-tree"><div class="tree-layer layer-a"></div><div class="tree-layer layer-b"></div><div class="tree-layer layer-c"></div><div class="tree-trunk"></div><i class="ornament o1"></i><i class="ornament o2"></i><i class="ornament o3"></i><i class="ornament o4"></i><i class="ornament o5"></i></div>
+        <div class="fireplace"><div class="mantel"></div><div class="fire"><i></i><i></i><i></i></div><div class="hearth"></div></div>
+        <div class="christmas-gift gift-left">♡</div><div class="christmas-gift gift-right">✧</div>
+      </div>
+      <div class="christmas-letter">
+        <p class="section-kicker">A CHRISTMAS NOTE</p>
+        <h3>A little Christmas wish <em>for you.</em></h3>
+        <p id="christmasLetterText">Loading your letter...</p>
+      </div>
+      <button class="christmas-present" id="presentButton" type="button"><span class="present-ribbon">✧</span><strong>Something special</strong><small>for my favourite person</small><span class="present-cta">Open your present ↗</span></button>
+      <p class="present-message" id="presentMessage" hidden>My favourite gift isn't under a tree. It's the chance to share another season, another laugh and another thousand little moments with you. Merry Christmas, Rose. ❤️</p>
+      <button class="outline-button return-button" id="returnToFinal" type="button">Take me to the last page ↓</button>
+    </section>
+
+    <section class="final-section screen" id="finale">
+      <div class="final-stars" aria-hidden="true">✦　·　✧　　　✦　　·　✧</div>
+      <div class="final-content">
+        <p class="eyebrow reveal">AND THE STORY CONTINUES</p>
+        <div class="final-rose reveal">✿</div>
+        <h2 class="final-title reveal">Happy 6 Months,<br><em>My Rose.</em></h2>
+        <p class="final-copy reveal">Thank you for being my favourite chapter, my sweetest feeling, and my most beautiful unexpected blessing.</p>
+        <p class="final-copy final-copy-two reveal">Here's to every tomorrow, every adventure, every laugh, every hug, and every version of us that is yet to come.</p>
+        <div class="beating-heart reveal">♥</div>
+        <p class="forever reveal">FOREVER YOURS, DAMON <span>❤️</span></p>
+        <p class="final-date">01 JUNE 2026 — AND EVERY DAY AFTER</p>
+      </div>
+      <footer>MADE WITH LOVE, FOR ROSE · DAMON ♡</footer>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photograph preview" hidden>
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close photograph">×</button>
+    <img id="lightboxImage" alt="Selected memory">
+    <p id="lightboxCaption"></p>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
